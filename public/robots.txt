@@ -1,0 +1,235 @@
+# DevSolve robots.txt
+#
+# Policy: Google Search, Bing, and social unfurl crawlers are allowed.
+# Applebot is disallowed (WAF1 no longer skips it; WAF5 blocks it).
+# Known AI-training and scraper crawlers are disallowed here. Impolite
+# bots that ignore robots.txt are stopped at the Cloudflare WAF.
+
+# ---------------------------------------------------------------------------
+# Google Search crawlers — explicitly allowed (only private sections blocked)
+# ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+Disallow: /cmd-center
+Disallow: /api/
+Disallow: /cdn-cgi/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+# ---------------------------------------------------------------------------
+# AI / LLM training & answer crawlers — fully disallowed
+# ---------------------------------------------------------------------------
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: meta-webindexer
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Meta-ExternalFetcher
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# SEO-audit / backlink / scraper crawlers — fully disallowed
+# ---------------------------------------------------------------------------
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: SeznamBot
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: Barkrowler
+Disallow: /
+
+User-agent: rogerbot
+Disallow: /
+
+User-agent: SerpstatBot
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# Bing & DuckDuckGo — fully blocked (site policy: Google-only crawl budget)
+# ---------------------------------------------------------------------------
+User-agent: Bingbot
+Disallow: /
+
+User-agent: bingbot
+Disallow: /
+
+User-agent: msnbot
+Disallow: /
+
+User-agent: adidxbot
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: DuckDuckGo-Favicons-Bot
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# Social / link-preview (unfurl) crawlers — explicitly allowed
+# ---------------------------------------------------------------------------
+# These are NOT search-index or AI-training crawlers; they fetch a URL the
+# instant a human shares it (X, LinkedIn, Slack, Discord, Telegram, WhatsApp,
+# Facebook, Reddit, Mastodon, Apple) and render a rich Open Graph card. Rich
+# cards drive shares + referral clicks + organic inbound links — the only
+# code-controllable backlink channel — and they only ever fetch the cheap,
+# edge-cached page (zero Cloudflare cost). They are mirrored in the edge
+# bot-guard (SOCIAL_PREVIEW_MARKERS in functions/k/[[slug]].ts).
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: redditbot
+Allow: /
+
+User-agent: Pinterest
+Allow: /
+
+User-agent: Applebot
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# Other search engines — disallowed per site policy
+# ---------------------------------------------------------------------------
+User-agent: YandexBot
+Disallow: /
+
+User-agent: Sogou
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# Everyone else — block private / non-canonical sections only.
+# (The edge Function still enforces the human-or-Google policy for /k/*.)
+# ---------------------------------------------------------------------------
+User-agent: *
+Allow: /
+Disallow: /cmd-center
+Disallow: /cmd-center/
+Disallow: /api/
+Disallow: /cdn-cgi/
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*ref=
+Disallow: /*?*utm_
+
+# Sitemap index — every entry resolves to a canonical, storage-free programmatic URL.
+
+# Deterministic edge sitemap index — every entry resolves to a canonical,
+# storage-free programmatic URL.
+Sitemap: https://devsolvev2.com/sitemap.xml

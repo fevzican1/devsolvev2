@@ -1,0 +1,63 @@
+# See https://github.com/fevzican1/devsolvev2/blob/master/.gitignore
+# Default global gitignore for Node.js/Next.js projects
+# https://github.com/github/gitignore
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build outputs
+dist
+dist-ssr
+*.local
+
+# Next.js
+.next/
+
+# Production build output - ignored for GitHub push (preserved locally for Cloudflare Pages)
+out/
+out/reports/
+out/reports/offline-audit/
+tsconfig.tsbuildinfo
+seo-rules/target/
+sitemap-current.xml
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Windows
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files
+.env
+
+node_modules/
+
+# Cloudflare Wrangler build/deploy temp state
+.wrangler/
+
+# AI quality build-time state (regenerated each build)
+.ai-quality-state.json
+
+# Bolt scaffold leakage (not part of this Next.js project)
+.bolt/
+
+# Junk / debugging artifacts
+_files.txt
+ersLenovoDownloads*
+
+# Junk / debugging artifacts
+gitignore_content.txt
+list.txt
+plog.txt

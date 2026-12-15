@@ -1,0 +1,53 @@
+{
+  "generated": "2026-09-05T15:28:54.484Z",
+  "agentVersion": "2026-08-26.3",
+  "contentVersion": "20260826n",
+  "corpusSize": 20000000,
+  "identity": {
+    "scanned": 20000000,
+    "titleRange": [
+      45,
+      66
+    ],
+    "metaRange": [
+      150,
+      160
+    ],
+    "h1EqualsTitle": true,
+    "trailingConjunction": 0,
+    "uniqueTokensFails": 0,
+    "duplicates": {
+      "title": 0,
+      "description": 0,
+      "h1": 0,
+      "owner": 0
+    },
+    "maxTitleJaccard": 0,
+    "maxH1Jaccard": 0,
+    "complete": true
+  },
+  "document": {
+    "scanned": 20000000,
+    "mode": "all",
+    "minWords": 2109,
+    "maxDensity": 0.023752969121140142,
+    "maxJaccard": 0.018141097424412094,
+    "maxHeadingJaccard": 0,
+    "maxSharedHeadings": 0,
+    "gateFails": 0,
+    "rustFails": 0,
+    "jaccardFails": 0,
+    "headingFails": 0,
+    "crossJobFails": 0,
+    "eeatFails": 0,
+    "infoDensityFails": 0,
+    "layoutFails": 0,
+    "stemFatigueFails": 0,
+    "maxLayoutSimilarity": 0,
+    "completeForAllModifiers": true
+  },
+  "manifestComplete": true,
+  "quarantineCount": 0,
+  "validatorVersion": "eeat-density-layout-1",
+  "note": "Stage-1 identity + all-modifier document/Jaccard/E-E-A-T/density/layout finished. Pages must not rescore 20M."
+}
