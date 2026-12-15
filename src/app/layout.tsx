@@ -19,6 +19,7 @@ import {
 import { buildPageTitle, ensureSeoDescription, ROBOTS_INDEX_FOLLOW } from '@/lib/seo/seoText';
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? 'G-6SZB8Y4QPT';
 const defaultPageTitle = buildPageTitle('Free Privacy-First Developer Tools & Guides');
 const defaultDescription = ensureSeoDescription(siteConfig.description);
 
@@ -161,6 +162,18 @@ export default function RootLayout({
         {BRAND_SAME_AS.map((href) => (
           <link key={href} rel="me" href={href} />
         ))}
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaMeasurementId}');`,
+          }}
+        />
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider>
